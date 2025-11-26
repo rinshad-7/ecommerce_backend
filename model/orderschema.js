@@ -15,7 +15,11 @@ const ordermodel = mongoose.Schema({
             required : true
         },
         quantity : {type:Number,required:true},
-        price :{ type : Number,required:true}
+        price :{ type : Number,required:true},
+        productName :{
+            type: String,
+            required: true
+        }
 
         }
     ],
@@ -26,8 +30,8 @@ const ordermodel = mongoose.Schema({
     orderStatus: {
         type:String,
         required:true,
-        enum: ["shipped","pending","deliverd"],
-        default:"pending"
+        enum: ["shipped","Pending","deliverd"],
+        default:"Pending"
     }
 },{timestamps:true});
 

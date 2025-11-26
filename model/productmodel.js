@@ -1,36 +1,32 @@
 import mongoose, { Schema } from "mongoose";
 
 const productsmodel = mongoose.Schema({
-    name : {
-        type : String,
-        required : true,
-        unique : true
+    productImage: {
+        type: String,
+        required: true
     },
-    description : {
-        type : String,
-        required : true 
+    name: {
+        type: String,
+        required: true,
+        unique: true
     },
-    price : {
-        type : Number,
-        required : true,
-        min : 0
+    description: {
+        type: String,
+        required: true
     },
-    // images : {
-    //     type : String,
-    // },
-    normalizedName: {
-         type: String,
-          required: true,
-           unique: true
-         },
-    category : {
-        type : mongoose.Schema.Types.ObjectId,
-        ref : "categories",
-        required : true
+    price: {
+        type: Number,
+        required: true,
+        min: 0
+    },
+    category: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "categories",
+        required: true
     }
-    
 
-},{timestamps:true})
 
-const products = mongoose.model("products",productsmodel);
+}, { timestamps: true })
+
+const products = mongoose.model("products", productsmodel);
 export default products

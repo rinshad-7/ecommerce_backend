@@ -7,14 +7,20 @@ import adminRouter from "./router/adminrouter.js";
 import userRouter from "./router/userrouter.js";
 import { connectDb } from "./database/db.js";
 
+import cors from "cors"
+
 dotenv.config();
 connectDb();
 
 const app = express();
-
+app.use('/productImages', express.static('productImages'))
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(cors({
+  origin: ["http://localhost:5173", "http://localhost:5174"],
+  credentials: true
+}));
 
 
 app.use(session({
@@ -23,15 +29,11 @@ app.use(session({
   saveUninitialized: false,
   store: MongoStore.create({
     mongoUrl: process.env.MONGO_URI,
-    collectionName: "sessions",
-  }),
-  cookie: {
-    maxAge: 1000 * 60 * 60 * 24,
-    httpOnly: true,
-    secure: false,
-    sameSite: "lax",
-  },
-}));
+    collectionName: "sessions"
+  })
+}))
+
+
 
 app.use("/admin", adminRouter);
 app.use("/", userRouter);
